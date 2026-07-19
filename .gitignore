@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+
+# Environment
+.env
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Trading Agent data (local only)
+data/*.json
+data/*.csv
+logs/*.log
+models/*.pkl
+
+# OS
+.DS_Store
+Thumbs.db

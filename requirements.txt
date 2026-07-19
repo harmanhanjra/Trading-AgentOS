@@ -1,0 +1,32 @@
+# Trading Agent - Dependencies
+# ============================
+
+# Core
+numpy>=1.24.0
+pandas>=2.0.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Crypto Exchange (Binance)
+ccxt>=4.0.0
+
+# Forex (MetaTrader 5) - Windows only
+# MetaTrader5>=5.0.0
+
+# Technical Analysis
+ta>=0.11.0
+
+# Machine Learning
+scikit-learn>=1.3.0
+scipy>=1.10.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+mplfinance>=0.12.0
+
+# Notifications (optional)
+requests>=2.31.0
+
+# Async (optional, for high-frequency data)
+# websockets>=12.0
+# aiohttp>=3.9.0

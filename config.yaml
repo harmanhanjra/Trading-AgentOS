@@ -1,0 +1,113 @@
+trading:
+  mode: paper          # "paper" or "live"
+  timeframe: 1h        # 1m, 5m, 15m, 1h, 4h, 1d
+  loop_interval: 60    # seconds between each trading loop iteration
+
+markets:
+  crypto:
+    enabled: true
+    exchange: binance
+    symbols:
+      - BTC/USDT
+      - ETH/USDT
+      - SOL/USDT
+      - BNB/USDT
+    timeframes:
+      - 5m
+      - 15m
+      - 1h
+      - 4h
+  forex:
+    enabled: true
+    broker: mt5
+    symbols:
+      - EURUSD
+      - GBPUSD
+      - USDJPY
+      - XAUUSD
+    timeframes:
+      - M5
+      - M15
+      - H1
+      - H4
+
+strategy:
+  active: hybrid       # "technical", "ml", or "hybrid"
+  confidence_threshold: 0.65   # minimum confidence to take a trade
+  
+  technical:
+    rsi_period: 14
+    rsi_oversold: 30
+    rsi_overbought: 70
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    bb_period: 20
+    bb_std: 2.0
+    ema_short: 9
+    ema_medium: 21
+    ema_long: 50
+    atr_period: 14
+    stoch_k_period: 14
+    stoch_d_period: 3
+    stoch_oversold: 20
+    stoch_overbought: 80
+    adx_period: 14
+    adx_threshold: 25
+    volume_sma_period: 20
+    volume_spike_multiplier: 1.5
+
+  ml:
+    model_type: random_forest   # "random_forest", "gradient_boosting", "lstm"
+    lookback_window: 50         # number of candles to use as features
+    prediction_horizon: 5       # predict N candles ahead
+    retrain_interval: 24        # retrain every N hours
+    min_training_samples: 500
+    feature_importance_threshold: 0.01
+    confidence_threshold: 0.7
+
+  hybrid:
+    technical_weight: 0.4
+    ml_weight: 0.4
+    sentiment_weight: 0.2
+    min_agreement: 2            # minimum strategies that must agree (out of 3)
+
+risk:
+  max_risk_per_trade: 0.02       # 2% of account per trade
+  max_daily_loss: 0.05           # 5% max daily loss
+  max_weekly_loss: 0.10          # 10% max weekly loss
+  max_open_positions: 5
+  max_leverage: 10.0
+  max_correlated_positions: 2    # max positions in correlated assets
+  default_stop_loss_pct: 0.02    # 2% stop loss
+  default_take_profit_pct: 0.04  # 4% take profit
+  trailing_stop_enabled: true
+  trailing_stop_pct: 0.015       # 1.5% trailing stop
+  break_even_enabled: true       # move SL to entry after reaching 1:1 R:R
+  position_sizing: kelly         # "fixed", "kelly", "atr", "percent_risk"
+  
+portfolio:
+  initial_capital: 10000.0
+  currency: USD
+
+logging:
+  level: INFO
+  dir: ./logs
+  file: trading_agent.log
+  console_output: true
+  trade_log: trades.log
+  performance_log: performance.log
+
+data:
+  dir: ./data
+  models_dir: ./models
+  cache_enabled: true
+  cache_ttl: 300    # seconds
+
+notifications:
+  enabled: false
+  # on_trade: true
+  # on_signal: true
+  # on_error: true
+  # telegram_bot_token: ""
+  # telegram_chat_id: ""
